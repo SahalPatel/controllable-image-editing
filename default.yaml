@@ -1,0 +1,43 @@
+# Default training configuration for controllable image editing
+# Copy and modify for your experiments
+
+model:
+  id: "stabilityai/stable-diffusion-xl-base-1.0"
+  torch_dtype: "float16"                 # float32 for CPU / debugging
+
+lora:
+  rank: 4                                # Low-rank dimension (4–16 typical)
+  alpha: 4.0                             # Scaling = alpha / rank
+  dropout: 0.05
+  target_modules:                        # Which attention projections to adapt
+    - to_q
+    - to_k
+    - to_v
+    - to_out.0
+
+training:
+  num_epochs: 10
+  batch_size: 1                          # Increase if VRAM > 24GB
+  gradient_accumulation_steps: 4        # Effective batch = batch_size * accum
+  lr: 1.0e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_steps: 100
+  save_every_n_steps: 500
+  attn_loss_weight: 0.01                 # Attention consistency regularisation
+
+data:
+  image_size: 1024
+  num_workers: 4
+
+inference:
+  num_inference_steps: 50
+  guidance_scale: 7.5
+  cross_attn_alpha: 0.8                  # P2P injection strength
+  use_null_text: false
+  use_masa: false
+
+logging:
+  wandb: false
+  wandb_project: "controllable-image-editing"
+  log_every_n_steps: 10

@@ -1,0 +1,31 @@
+# Core
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.36.0
+diffusers>=0.25.0
+accelerate>=0.25.0
+safetensors>=0.4.0
+xformers>=0.0.23          # Memory-efficient attention (optional but recommended)
+
+# Image processing
+Pillow>=10.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+
+# Gradio demo
+gradio>=4.8.0
+
+# Metrics
+lpips>=0.1.4
+scikit-image>=0.22.0
+# CLIP: pip install git+https://github.com/openai/CLIP.git
+
+# Training utilities
+tqdm>=4.66.0
+wandb>=0.16.0
+pyyaml>=6.0.0
+
+# Notebook / visualisation
+matplotlib>=3.7.0
+jupyter>=1.0.0
+ipywidgets>=8.0.0
